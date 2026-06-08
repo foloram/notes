@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -----------------------------
+   DESIGN TOKENS (LIGHT MODE)
+------------------------------*/
+:root {
+  --radius: 0.875rem;
+
+  --background: oklch(0.99 0.003 90);
+  --foreground: oklch(0.22 0.02 270);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.02 270);
+
+  --primary: oklch(0.52 0.19 275);
+  --primary-foreground: oklch(0.99 0.005 270);
+
+  --secondary: oklch(0.96 0.008 270);
+  --secondary-foreground: oklch(0.28 0.03 270);
+
+  --muted: oklch(0.96 0.006 270);
+  --muted-foreground: oklch(0.52 0.02 270);
+
+  --border: oklch(0.92 0.006 270);
+  --input: oklch(0.94 0.006 270);
+
+  --ring: oklch(0.52 0.19 275);
+}
+
+/* -----------------------------
+   DARK MODE
+------------------------------*/
+.dark {
+  --background: oklch(0.16 0.012 265);
+  --foreground: oklch(0.96 0.005 270);
+
+  --card: oklch(0.2 0.015 265);
+  --card-foreground: oklch(0.96 0.005 270);
+
+  --primary: oklch(0.72 0.16 280);
+  --primary-foreground: oklch(0.16 0.012 265);
+
+  --secondary: oklch(0.26 0.018 265);
+  --secondary-foreground: oklch(0.94 0.005 270);
+
+  --muted: oklch(0.24 0.016 265);
+  --muted-foreground: oklch(0.68 0.02 270);
+
+  --border: oklch(0.28 0.016 265);
+  --input: oklch(0.26 0.016 265);
+
+  --ring: oklch(0.72 0.16 280);
+}
+
+/* -----------------------------
+   BASE STYLES
+------------------------------*/
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--ring) 20%, transparent);
+  }
+}
