@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Lock, Mail, Sparkles } from "lucide-react";
 import { AppleIcon, GithubIcon, GoogleIcon } from "../../components/icons";
+import Button from "../../components/ui/Button";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -36,29 +37,20 @@ export default function LoginPage() {
 
             {/* Social login */}
             <div className="mt-9 space-y-3">
-              <button
-                type="button"
-                className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-border bg-card text-sm font-medium shadow-soft transition hover:bg-muted"
-              >
+              <Button variant="primary" type="button">
                 <GoogleIcon />
                 Continue with Google
-              </button>
+              </Button>
 
-              <button
-                type="button"
-                className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-border bg-card text-sm font-medium shadow-soft transition hover:bg-muted"
-              >
+              <Button type="button" variant="primary">
                 <AppleIcon />
                 Continue with Apple
-              </button>
+              </Button>
 
-              <button
-                type="button"
-                className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-border bg-card text-sm font-medium shadow-soft transition hover:bg-muted"
-              >
+              <Button type="button" variant="primary">
                 <GithubIcon />
                 Continue with GitHub
-              </button>
+              </Button>
             </div>
 
             {/* Divider */}
@@ -139,13 +131,10 @@ export default function LoginPage() {
               </div>
 
               {/* Submit */}
-              <button
-                type="submit"
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-medium text-primary-foreground shadow-elegant transition hover:opacity-90"
-              >
+              <Button type="submit" variant="secondary">
                 Sign in
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </Button>
             </form>
 
             {/* Register */}
