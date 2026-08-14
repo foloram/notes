@@ -1,14 +1,9 @@
-"use client";
-
-import { useState } from "react";
-import { ArrowRight, Lock, Mail, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { AppleIcon, GithubIcon, GoogleIcon } from "../../components/icons";
 import Button from "../../components/ui/Button";
+import { LoginForm } from "@/src/components/ui/LoginForm";
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
   return (
     <main className="min-h-screen bg-background text-foreground">
       <div className="grid min-h-screen lg:grid-cols-2">
@@ -63,97 +58,24 @@ export default function LoginPage() {
 
               <div className="h-px flex-1 bg-border" />
             </div>
-
             {/* Login form */}
-            <form
-              className="space-y-5"
-              onSubmit={(event) => {
-                event.preventDefault();
-
-                console.log({
-                  email,
-                  password,
-                });
-              }}
-            >
-              {/* Email */}
-              <div>
-                <label
-                  htmlFor="email"
-                  className="mb-2 block text-sm font-medium"
-                >
-                  Email
-                </label>
-
-                <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-
-                  <input
-                    id="email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="you@studio.com"
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    className="h-12 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
-                  />
-                </div>
-              </div>
-
-              {/* Password */}
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <label htmlFor="password" className="text-sm font-medium">
-                    Password
-                  </label>
-
-                  <button
-                    type="button"
-                    className="text-sm text-primary hover:underline"
-                  >
-                    Forgot?
-                  </button>
-                </div>
-
-                <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-
-                  <input
-                    id="password"
-                    type="password"
-                    autoComplete="current-password"
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    className="h-12 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
-                  />
-                </div>
-              </div>
-
-              {/* Submit */}
-              <Button type="submit" variant="secondary">
-                Sign in
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </form>
+            <LoginForm />
 
             {/* Register */}
             <p className="mt-7 text-center text-sm text-muted-foreground">
               New here?{" "}
-              <button
-                type="button"
+              <a
+                href="/register"
                 className="font-medium text-primary hover:underline"
               >
                 Create an account
-              </button>
+              </a>
             </p>
           </div>
         </section>
 
         {/* Right — Visual */}
         <section className="relative hidden overflow-hidden bg-surface lg:flex">
-          <div className="absolute inset-0 bg-grain opacity-70" />
-
           <div className="relative flex w-full items-center justify-center p-16">
             <div className="max-w-lg">
               <div className="mb-8 inline-flex rounded-full border border-border bg-card px-4 py-2 text-sm shadow-soft">
