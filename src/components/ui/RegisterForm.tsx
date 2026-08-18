@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock, Mail, ArrowRight } from "lucide-react";
+import { Lock, Mail, ArrowRight, AlertCircle, User } from "lucide-react";
 import Button from "./Button";
 import { useForm } from "react-hook-form";
 
@@ -41,20 +41,30 @@ export function RegisterForm() {
     console.log(data);
   };
 
+  const firstError =
+    errors.name?.message ||
+    errors.email?.message ||
+    errors.password?.message ||
+    errors.confirmPassword?.message;
+
   return (
-    <form className="space-y-5" onSubmit={handleSubmit(onFormSubmit)}>
+    <form className="space-y-4" onSubmit={handleSubmit(onFormSubmit)}>
       {/* Name */}
       <div>
         <label htmlFor="name" className="mb-2 block text-sm font-medium">
           Name
         </label>
-        <input
-          id="name"
-          type="text"
-          placeholder="Your Name"
-          className="h-12 w-full rounded-xl border border-input bg-card pl-4 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
-          {...register("name")}
-        />
+        <div className="relative">
+          <User className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+
+          <input
+            id="name"
+            type="text"
+            placeholder="Your Name"
+            className="h-11 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
+            {...register("name")}
+          />
+        </div>
       </div>
 
       {/* Email */}
@@ -69,7 +79,7 @@ export function RegisterForm() {
             type="email"
             autoComplete="email"
             placeholder="you@google.com"
-            className="h-12 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
+            className="h-11 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
             {...register("email")}
           />
         </div>
@@ -77,7 +87,7 @@ export function RegisterForm() {
 
       {/* Password */}
       <div>
-        <label htmlFor="password" className="text-sm font-medium">
+        <label htmlFor="password" className="mb-2 block text-sm font-medium">
           Password
         </label>
         <div className="relative">
@@ -87,7 +97,7 @@ export function RegisterForm() {
             type="password"
             autoComplete="new-password"
             placeholder="********"
-            className="h-12 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
+            className="h-11 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
             {...register("password")}
           />
         </div>
@@ -95,7 +105,10 @@ export function RegisterForm() {
 
       {/* Confirm Password */}
       <div>
-        <label htmlFor="confirmPassword" className="text-sm font-medium">
+        <label
+          htmlFor="confirmPassword"
+          className="mb-2 block text-sm font-medium"
+        >
           Confirm Password
         </label>
         <div className="relative">
@@ -105,7 +118,7 @@ export function RegisterForm() {
             type="password"
             autoComplete="new-password"
             placeholder="********"
-            className="h-12 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
+            className="h-11 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
             {...register("confirmPassword")}
           />
         </div>
@@ -115,10 +128,17 @@ export function RegisterForm() {
         Create Account
         <ArrowRight className="h-4 w-4" />
       </Button>
-      <p>{errors.name?.message}</p>
-      <p>{errors.email?.message}</p>
-      <p>{errors.password?.message}</p>
-      <p>{errors.confirmPassword?.message}</p>
+      <div className="h-10">
+        {firstError && (
+          <div
+            role="alert"
+            className="flex h-full items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 text-sm text-red-600"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <p>{firstError}</p>
+          </div>
+        )}
+      </div>
     </form>
   );
 }

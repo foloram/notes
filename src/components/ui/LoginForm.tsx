@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock, Mail, ArrowRight } from "lucide-react";
+import { Lock, Mail, ArrowRight, AlertCircle } from "lucide-react";
 import Button from "./Button";
 import { useForm } from "react-hook-form";
 
@@ -11,6 +11,11 @@ type FormData = {
   email: string;
   password: string;
 };
+
+const schema = yup.object().shape({
+  email: yup.string().email().required("Email is required"),
+  password: yup.string().required("Password is required"),
+});
 
 export function LoginForm() {
   const {
@@ -24,9 +29,11 @@ export function LoginForm() {
     console.log(data);
   };
 
+  const firstError = errors.email?.message || errors.password?.message;
+
   return (
     <>
-      <form className="space-y-5" onSubmit={handleSubmit(onFormSubmit)}>
+      <form className="space-y-4" onSubmit={handleSubmit(onFormSubmit)}>
         {/* Email */}
 
         <div>
@@ -40,7 +47,7 @@ export function LoginForm() {
               type="email"
               autoComplete="email"
               placeholder="you@google.com"
-              className="h-12 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
+              className="h-11 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
               {...register("email")}
             ></input>
           </div>
@@ -63,7 +70,7 @@ export function LoginForm() {
               type="password"
               autoComplete="current-password"
               placeholder="********"
-              className="h-12 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
+              className="h-11 w-full rounded-xl border border-input bg-card pl-11 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
               {...register("password")}
             ></input>
           </div>
@@ -74,14 +81,20 @@ export function LoginForm() {
           Sign in
           <ArrowRight className="h-4 w-4" />
         </Button>
-        <p>{errors.email?.message}</p>
-        <p>{errors.password?.message}</p>
+        {/* Error Alert */}
+        <div className="h-10">
+          {firstError && (
+            <div
+              role="alert"
+              className="flex h-full items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 text-sm text-red-600"
+            >
+              <AlertCircle className="h-4 w-4 shrink-0" />
+
+              <p>{firstError}</p>
+            </div>
+          )}
+        </div>
       </form>
     </>
   );
 }
-
-const schema = yup.object().shape({
-  email: yup.string().email().required("Email is required"),
-  password: yup.string().required("Password is required"),
-});

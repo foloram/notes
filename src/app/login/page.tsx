@@ -5,13 +5,13 @@ import { LoginForm } from "@/src/components/ui/LoginForm";
 
 export default function LoginPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <div className="grid min-h-screen lg:grid-cols-2">
+    <main className="min-h-dvh bg-background text-foreground">
+      <div className="grid min-h-dvh lg:grid-cols-2">
         {/* Left — Login */}
-        <section className="flex items-center justify-center px-6 py-12 sm:px-10 lg:px-16">
-          <div className="w-full max-w-md">
+        <section className="flex h-dvh items-center justify-center px-6 pt-8 sm:px-10 lg:px-16">
+          <div className="w-full max-w-md py-2">
             {/* Logo */}
-            <div className="mb-12 flex items-center gap-3">
+            <div className="mb-5 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-elegant">
                 <Sparkles className="h-5 w-5" />
               </div>
@@ -25,13 +25,13 @@ export default function LoginPage() {
                 Welcome back
               </h1>
 
-              <p className="mt-4 text-base leading-7 text-muted-foreground">
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Sign in to continue to your workspace.
               </p>
             </div>
 
             {/* Social login */}
-            <div className="mt-9 space-y-3">
+            <div className="mt-4 space-y-2">
               <Button variant="primary" type="button">
                 <GoogleIcon />
                 Continue with Google
@@ -49,7 +49,7 @@ export default function LoginPage() {
             </div>
 
             {/* Divider */}
-            <div className="my-8 flex items-center gap-4">
+            <div className="my-4 flex items-center gap-4">
               <div className="h-px flex-1 bg-border" />
 
               <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
@@ -62,7 +62,7 @@ export default function LoginPage() {
             <LoginForm />
 
             {/* Register */}
-            <p className="mt-7 text-center text-sm text-muted-foreground">
+            <p className="mt-4 text-center text-sm text-muted-foreground">
               New here?{" "}
               <a
                 href="/register"

@@ -24,7 +24,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${instrumentSerif.variable}`}>
+      <body
+        className={`${inter.variable} ${instrumentSerif.variable}  h-dvh overflow-hidden`}
+      >
         {children}
       </body>
     </html>
