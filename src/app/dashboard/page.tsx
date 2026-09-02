@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { AppSidebar } from "../../components/dashboard/AppSidebar";
 import { DashboardHeader } from "../../components/dashboard/DashboardHeader";
 import { NoteCard } from "@/components/dashboard/NoteCard";
-import { getNotes } from "@/lib/api";
+import { getNotes, deleteNote, updateNote, createNote } from "@/lib/api";
 import type { Note } from "@/types/note";
 
 export default function DashboardPage() {
@@ -19,7 +19,7 @@ export default function DashboardPage() {
   const filter = searchParams.get("filter");
   const tag = searchParams.get("tag");
 
-  const getPageTitle = () => {
+  const title = useMemo(() => {
     if (filter === "favorites") {
       return "Favorites";
     }
@@ -33,16 +33,19 @@ export default function DashboardPage() {
     }
 
     return "All Notes";
-  };
-
-  const title = getPageTitle();
+  }, [filter, tag]);
 
   useEffect(() => {
     async function loadNotes() {
       try {
         setLoading(true);
 
-        const data = await getNotes(search);
+        const data = await getNotes({
+          search,
+          filter:
+            filter === "favorites" || filter === "pinned" ? filter : undefined,
+          tag: tag ?? undefined,
+        });
 
         setNotes(data.notes);
       } catch (error) {
@@ -51,23 +54,74 @@ export default function DashboardPage() {
         setLoading(false);
       }
     }
+
     loadNotes();
-  }, [search]);
+  }, [search, filter, tag]);
 
-  const handleCreateNote = () => {
-    console.log("Create new note");
+  const handleCreateNote = async () => {
+    try {
+      const note = await createNote();
+
+      window.location.href = `/notes/${note._id}`;
+    } catch (error) {
+      console.error("Failed to create note:", error);
+    }
   };
 
-  const handleFavorite = (id: string) => {
-    console.log("Favorite:", id);
+  const handleFavorite = async (id: string) => {
+    const note = notes.find((item) => item._id === id);
+
+    if (!note) {
+      return;
+    }
+
+    try {
+      await updateNote(id, {
+        favorite: !note.favorite,
+      });
+
+      setNotes((currentNotes) =>
+        currentNotes.map((item) =>
+          item._id === id ? { ...item, favorite: !item.favorite } : item,
+        ),
+      );
+    } catch (error) {
+      console.error("Failed to update favorite:", error);
+    }
   };
 
-  const handlePin = (id: string) => {
-    console.log("Pin", id);
+  const handlePin = async (id: string) => {
+    const note = notes.find((item) => item._id === id);
+
+    if (!note) {
+      return;
+    }
+
+    try {
+      await updateNote(id, {
+        pinned: !note.pinned,
+      });
+
+      setNotes((currentNotes) =>
+        currentNotes.map((item) =>
+          item._id === id ? { ...item, pinned: !item.pinned } : item,
+        ),
+      );
+    } catch (error) {
+      console.error("Failed to update pinned state:", error);
+    }
   };
 
-  const handleDelete = (id: string) => {
-    console.log("Delete", id);
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteNote(id);
+
+      setNotes((currentNotes) =>
+        currentNotes.filter((item) => item._id !== id),
+      );
+    } catch (error) {
+      console.error("Failed to delete note:", error);
+    }
   };
 
   return (
@@ -78,7 +132,6 @@ export default function DashboardPage() {
       {/* Main content */}
       <main className="min-w-0 flex-1">
         <DashboardHeader
-          key={title}
           title={title}
           search={search}
           onSearchChange={setSearch}

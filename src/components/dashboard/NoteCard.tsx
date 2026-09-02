@@ -28,7 +28,7 @@ export function NoteCard({
 
   return (
     <article
-      className={`group relative rounded-2xl border border-border bg-card transition-shadow hover:shadow-md ${
+      className={`group relative rounded-2xl border border-border bg-card transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${
         viewMode === "list"
           ? "flex items-start gap-4 p-5"
           : "flex min-h-52 flex-col p-5"
