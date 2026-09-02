@@ -11,7 +11,7 @@ export interface Note {
   title: string;
   content: string;
   tags: NoteTag[];
-  favorites: boolean;
+  favorite: boolean;
   pinned: boolean;
   createdAt: string;
   updatedAt: string;
