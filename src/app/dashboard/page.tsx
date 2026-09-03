@@ -12,6 +12,7 @@ export default function DashboardPage() {
   const searchParams = useSearchParams();
 
   const [notes, setNotes] = useState<Note[]>([]);
+  const [allNotes, setAllNotes] = useState<Note[]>([]);
   const [search, setSearch] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [loading, setLoading] = useState(true);
@@ -40,14 +41,23 @@ export default function DashboardPage() {
       try {
         setLoading(true);
 
-        const data = await getNotes({
-          search,
-          filter:
-            filter === "favorites" || filter === "pinned" ? filter : undefined,
-          tag: tag ?? undefined,
-        });
+        const [filteredData, allData] = await Promise.all([
+          getNotes({
+            search,
+            filter:
+              filter === "favorites" || filter === "pinned"
+                ? filter
+                : undefined,
+            tag: tag ?? undefined,
+          }),
 
-        setNotes(data.notes);
+          getNotes({
+            limit: 1000,
+          }),
+        ]);
+
+        setNotes(filteredData.notes);
+        setAllNotes(allData.notes);
       } catch (error) {
         console.error("Failed to load notes:", error);
       } finally {
@@ -127,7 +137,7 @@ export default function DashboardPage() {
   return (
     <div className="flex min-h-screen bg-background">
       {/* Sidebar */}
-      <AppSidebar onCreateNote={handleCreateNote} />
+      <AppSidebar onCreateNote={handleCreateNote} notes={allNotes} />
 
       {/* Main content */}
       <main className="min-w-0 flex-1">

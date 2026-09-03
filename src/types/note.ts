@@ -1,20 +1,12 @@
-export type NoteTag =
-  | "work"
-  | "personal"
-  | "travel"
-  | "ideas"
-  | "study"
-  | "other";
-
 export interface Note {
   _id: string;
   title: string;
   content: string;
-  tags: NoteTag[];
+  tags: string[];
   favorite: boolean;
   pinned: boolean;
   createdAt: string;
-  updatedAt: string;
+  updatedAt?: string;
 }
 
 export interface NotesResponse {
