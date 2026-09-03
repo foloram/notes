@@ -1,5 +1,5 @@
 import { Sparkles } from "lucide-react";
-import { RegisterForm } from "@/src/components/ui/RegisterForm";
+import { RegisterForm } from "../../components/ui/RegisterForm";
 export default function RegisterPage() {
   return (
     <main className="min-h-dvh bg-background text-foreground">

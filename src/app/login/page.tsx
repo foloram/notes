@@ -1,7 +1,7 @@
 import { Sparkles } from "lucide-react";
 import { AppleIcon, GithubIcon, GoogleIcon } from "../../components/icons";
 import Button from "../../components/ui/Button";
-import { LoginForm } from "@/src/components/ui/LoginForm";
+import { LoginForm } from "../../components/ui/LoginForm";
 
 export default function LoginPage() {
   return (
