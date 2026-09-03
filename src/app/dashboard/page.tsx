@@ -7,6 +7,7 @@ import { DashboardHeader } from "../../components/dashboard/DashboardHeader";
 import { NoteCard } from "@/components/dashboard/NoteCard";
 import { getNotes, deleteNote, updateNote, createNote } from "@/lib/api";
 import type { Note } from "@/types/note";
+import { Sparkles } from "lucide-react";
 
 export default function DashboardPage() {
   const searchParams = useSearchParams();
@@ -134,54 +135,100 @@ export default function DashboardPage() {
     }
   };
 
+  const greeting = () => {
+    const hour = new Date().getHours();
+
+    if (hour < 5) {
+      return "Burning the midnight oil";
+    }
+
+    if (hour < 12) {
+      return "Good morning";
+    }
+
+    if (hour < 18) {
+      return "Good afternoon";
+    }
+
+    return "Good evening";
+  };
+
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex h-screen overflow-hidden bg-background">
       {/* Sidebar */}
       <AppSidebar onCreateNote={handleCreateNote} notes={allNotes} />
 
       {/* Main content */}
-      <main className="min-w-0 flex-1">
-        <DashboardHeader
-          title={title}
-          search={search}
-          onSearchChange={setSearch}
-          viewMode={viewMode}
-          onViewModeChange={setViewMode}
-        />
+      <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <div className="shrink-0">
+          <DashboardHeader
+            title={title}
+            search={search}
+            onSearchChange={setSearch}
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+          />
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="px-6 pb-10 pt-8 md:px-10 md:pt-10">
+            <div className="mb-8 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-sm text-muted-foreground">{greeting()}</p>
 
-        <div className="p-6">
-          {loading ? (
-            <div className="py-12 text-center text-sm text-muted-foreground">
-              Loading notes...
-            </div>
-          ) : notes.length === 0 ? (
-            <div className="rounded-2xl border border-dashed p-12 text-center">
-              <h2 className="text-lg font-medium">No notes yet</h2>
+                <h2 className="mt-1 font-display text-4xl tracking-tight md:text-5xl">
+                  {title}
+                  <span className="text-muted-foreground">
+                    {" "}
+                    · {notes.length}
+                  </span>
+                </h2>
+              </div>
 
-              <p className="mt-2 text-sm text-muted-foreground">
-                Create your first note to get started.
-              </p>
+              <div className="hidden items-center gap-2 text-xs text-muted-foreground md:flex">
+                <Sparkles className="size-3.5 text-primary" />
+                Auto-saved across sessions
+              </div>
             </div>
-          ) : (
-            <div
-              className={
-                viewMode === "grid"
-                  ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                  : "flex flex-col gap-3"
-              }
-            >
-              {notes.map((note) => (
-                <NoteCard
-                  key={note._id}
-                  note={note}
-                  viewMode={viewMode}
-                  onFavorite={() => handleFavorite(note._id)}
-                  onPin={() => handlePin(note._id)}
-                  onDelete={() => handleDelete(note._id)}
-                />
-              ))}
-            </div>
-          )}
+
+            {loading ? (
+              <div className="flex  items-center justify-center">
+                <p className="text-sm text-muted-foreground">
+                  Loading notes...
+                </p>
+              </div>
+            ) : notes.length === 0 ? (
+              <div className="rounded-3xl border border-dashed border-border bg-surface/50 p-16 text-center">
+                <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary">
+                  <Sparkles className="size-6" />
+                </div>
+
+                <h3 className="mt-5 font-display text-2xl">Nothing here yet</h3>
+
+                <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
+                  Capture a thought, draft a memo, or start a project log.
+                </p>
+              </div>
+            ) : (
+              <div
+                className={
+                  viewMode === "grid"
+                    ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                    : "flex flex-col gap-3"
+                }
+              >
+                {notes.map((note) => (
+                  <NoteCard
+                    key={note._id}
+                    note={note}
+                    viewMode={viewMode}
+                    onFavorite={() => handleFavorite(note._id)}
+                    onPin={() => handlePin(note._id)}
+                    onDelete={() => handleDelete(note._id)}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </main>
     </div>

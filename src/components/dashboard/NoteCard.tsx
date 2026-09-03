@@ -36,7 +36,7 @@ export function NoteCard({
     <article
       className={`group relative rounded-2xl border border-border bg-card transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${
         viewMode === "list"
-          ? "flex items-start gap-4 p-5"
+          ? "grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 p-5"
           : "flex min-h-52 flex-col p-5"
       }`}
     >
@@ -110,8 +110,8 @@ export function NoteCard({
 
       {/* Footer */}
       <div
-        className={`mt-auto flex items-end justify-between gap-3 ${
-          viewMode === "list" ? "pt-3" : "pt-5"
+        className={`flex items-end justify-between gap-3 ${
+          viewMode === "list" ? "col-start-1 pt-3" : "mt-auto pt-5"
         }`}
       >
         <div className="flex min-w-0 flex-wrap gap-1.5">
