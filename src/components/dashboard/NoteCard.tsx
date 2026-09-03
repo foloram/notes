@@ -1,7 +1,9 @@
 "use client";
 
 import { Pin, Star, Trash2 } from "lucide-react";
-import { Note } from "@/types/note";
+import DOMPurify from "dompurify";
+import type { Note } from "@/types/note";
+import Link from "next/link";
 
 type NoteCardProps = {
   note: Note;
@@ -26,6 +28,10 @@ export function NoteCard({
     year: "numeric",
   });
 
+  const sanitizedContent = DOMPurify.sanitize(
+    note.content || "<p>No content yet.</p>",
+  );
+
   return (
     <article
       className={`group relative rounded-2xl border border-border bg-card transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${
@@ -37,17 +43,20 @@ export function NoteCard({
       {/* Top row */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-base font-semibold tracking-tight">
-            {note.title || "Untitled note"}
-          </h2>
+          <Link href={`/notes/${note._id}`} className="block">
+            <h2 className="truncate text-base font-semibold tracking-tight transition-colors group-hover:text-primary">
+              {note.title || "Untitled note"}
+            </h2>
 
-          <p
-            className={`mt-2 text-sm leading-6 text-muted-foreground ${
-              viewMode === "list" ? "line-clamp-2" : "line-clamp-4"
-            }`}
-          >
-            {note.content || "No content yet."}
-          </p>
+            <div
+              className={`note-preview mt-2 overflow-hidden text-sm leading-6 text-muted-foreground ${
+                viewMode === "list" ? "line-clamp-2" : "line-clamp-4"
+              }`}
+              dangerouslySetInnerHTML={{
+                __html: sanitizedContent,
+              }}
+            />
+          </Link>
         </div>
 
         {/* Actions */}

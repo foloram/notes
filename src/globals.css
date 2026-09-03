@@ -202,3 +202,36 @@
   );
   background-size: 24px 24px;
 }
+
+.note-preview p {
+  margin: 0;
+}
+
+.note-preview h1,
+.note-preview h2,
+.note-preview h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.note-preview ul,
+.note-preview ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.note-preview ul {
+  list-style: disc;
+}
+
+.note-preview ol {
+  list-style: decimal;
+}
+
+.note-preview strong {
+  font-weight: 600;
+}
+
+.note-preview em {
+  font-style: italic;
+}
