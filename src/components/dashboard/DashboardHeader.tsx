@@ -1,11 +1,11 @@
 "use client";
 
-import { Search, SlidersHorizontal, LayoutGrid, List } from "lucide-react";
+import { Search, LayoutGrid, List } from "lucide-react";
 
 type ViewMode = "grid" | "list";
 
 type DashboardHeaderProps = {
-  title: string;
+  username: string;
   search: string;
   onSearchChange: (value: string) => void;
   viewMode: ViewMode;
@@ -13,7 +13,7 @@ type DashboardHeaderProps = {
 };
 
 export function DashboardHeader({
-  title,
+  username,
   search,
   onSearchChange,
   viewMode,
@@ -22,7 +22,7 @@ export function DashboardHeader({
   return (
     <header className="flex flex-col gap-4 border-b px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{username}</h1>
 
         <p className="mt-1 text-sm text-muted-foreground">
           Your thoughts, organized in one place.
@@ -73,15 +73,6 @@ export function DashboardHeader({
             <List className="size-4" />
           </button>
         </div>
-
-        {/* Filter */}
-        <button
-          type="button"
-          className="flex size-10 shrink-0 items-center justify-center rounded-xl border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          aria-label="Filter notes"
-        >
-          <SlidersHorizontal className="size-4" />
-        </button>
       </div>
     </header>
   );

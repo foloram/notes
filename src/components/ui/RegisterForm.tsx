@@ -7,6 +7,10 @@ import { useForm } from "react-hook-form";
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 
+import { useRouter } from "next/navigation";
+import { registerUser } from "@/lib/api";
+import { useState } from "react";
+
 type FormData = {
   name: string;
   email: string;
@@ -28,6 +32,8 @@ const schema = yup.object().shape({
 });
 
 export function RegisterForm() {
+  const [serverError, setServerError] = useState("");
+
   const {
     register,
     handleSubmit,
@@ -36,9 +42,29 @@ export function RegisterForm() {
     resolver: yupResolver(schema),
   });
 
-  const onFormSubmit = (data: FormData) => {
-    console.log("Form was submitted ");
-    console.log(data);
+  const router = useRouter();
+
+  const onFormSubmit = async (data: FormData) => {
+    try {
+      const user = await registerUser({
+        username: data.name,
+        email: data.email,
+        password: data.password,
+      });
+
+      console.log("Registered:", user);
+
+      router.push("/dashboard");
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Registration failed";
+
+      setServerError(
+        message === "Username or email already exists"
+          ? "You have already registered. Please log in instead."
+          : message,
+      );
+    }
   };
 
   const firstError =
@@ -129,13 +155,13 @@ export function RegisterForm() {
         <ArrowRight className="h-4 w-4" />
       </Button>
       <div className="h-10">
-        {firstError && (
+        {(firstError || serverError) && (
           <div
             role="alert"
             className="flex h-full items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 text-sm text-red-600"
           >
             <AlertCircle className="h-4 w-4 shrink-0" />
-            <p>{firstError}</p>
+            <p>{firstError || serverError}</p>
           </div>
         )}
       </div>

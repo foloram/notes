@@ -34,7 +34,9 @@ export async function getNotes({
     params.set("tag", tag);
   }
 
-  const response = await fetch(`${API_URL}/notes?${params.toString()}`);
+  const response = await fetch(`${API_URL}/notes?${params.toString()}`, {
+    credentials: "include",
+  });
 
   if (!response.ok) {
     throw new Error("Failed to fetch notes");
@@ -44,7 +46,9 @@ export async function getNotes({
 }
 
 export async function getNote(id: string): Promise<Note> {
-  const response = await fetch(`${API_URL}/notes/${id}`);
+  const response = await fetch(`${API_URL}/notes/${id}`, {
+    credentials: "include",
+  });
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => null);
@@ -68,6 +72,7 @@ export async function createNote(): Promise<Note> {
     headers: {
       "Content-Type": "application/json",
     },
+    credentials: "include",
     body: JSON.stringify({
       title: "",
       content: "",
@@ -110,6 +115,7 @@ export async function updateNote(
     headers: {
       "Content-Type": "application/json",
     },
+    credentials: "include",
     body: JSON.stringify(data),
   });
 
@@ -121,9 +127,96 @@ export async function updateNote(
 export async function deleteNote(id: string): Promise<void> {
   const response = await fetch(`${API_URL}/notes/${id}`, {
     method: "DELETE",
+    credentials: "include",
   });
 
   if (!response.ok) {
     throw new Error("Failed to delete note");
+  }
+}
+
+// getting username
+
+export interface CurrentUser {
+  id: string;
+  username: string;
+  email: string;
+}
+
+export async function getCurrentUser(): Promise<CurrentUser> {
+  const response = await fetch(`${API_URL}/auth/me`, {
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch current user");
+  }
+
+  const data = await response.json();
+
+  return data.user;
+}
+
+// user authentication functions
+
+export type AuthUser = {
+  id: string;
+  username: string;
+  email: string;
+};
+
+export async function registerUser(data: {
+  username: string;
+  email: string;
+  password: string;
+}): Promise<AuthUser> {
+  const response = await fetch(`${API_URL}/auth/register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Registration failed");
+  }
+
+  return result.user;
+}
+
+export async function loginUser(data: {
+  email: string;
+  password: string;
+}): Promise<AuthUser> {
+  const response = await fetch(`${API_URL}/auth/login`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Login failed");
+  }
+
+  return result.user;
+}
+
+export async function logoutUser(): Promise<void> {
+  const response = await fetch(`${API_URL}/auth/logout`, {
+    method: "POST",
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error("Logout failed");
   }
 }

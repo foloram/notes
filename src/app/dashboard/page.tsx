@@ -5,7 +5,13 @@ import { useSearchParams } from "next/navigation";
 import { AppSidebar } from "../../components/dashboard/AppSidebar";
 import { DashboardHeader } from "../../components/dashboard/DashboardHeader";
 import { NoteCard } from "@/components/dashboard/NoteCard";
-import { getNotes, deleteNote, updateNote, createNote } from "@/lib/api";
+import {
+  getNotes,
+  deleteNote,
+  updateNote,
+  createNote,
+  getCurrentUser,
+} from "@/lib/api";
 import type { Note } from "@/types/note";
 import { Sparkles } from "lucide-react";
 
@@ -17,6 +23,7 @@ export default function DashboardPage() {
   const [search, setSearch] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [loading, setLoading] = useState(true);
+  const [username, setUsername] = useState("");
 
   const filter = searchParams.get("filter");
   const tag = searchParams.get("tag");
@@ -42,7 +49,9 @@ export default function DashboardPage() {
       try {
         setLoading(true);
 
-        const [filteredData, allData] = await Promise.all([
+        const [user, filteredData, allData] = await Promise.all([
+          getCurrentUser(),
+
           getNotes({
             search,
             filter:
@@ -56,6 +65,10 @@ export default function DashboardPage() {
             limit: 1000,
           }),
         ]);
+
+        setUsername(user.username);
+        setNotes(filteredData.notes);
+        setAllNotes(allData.notes);
 
         setNotes(filteredData.notes);
         setAllNotes(allData.notes);
@@ -162,7 +175,7 @@ export default function DashboardPage() {
       <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <div className="shrink-0">
           <DashboardHeader
-            title={title}
+            username={username}
             search={search}
             onSearchChange={setSearch}
             viewMode={viewMode}
