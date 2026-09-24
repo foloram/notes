@@ -291,12 +291,13 @@ export default function NotePage() {
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur-xl">
         <div className="flex min-h-16 items-center gap-2 px-4 md:px-6">
           {/* Back */}
+
           <Link
             href="/dashboard"
-            aria-label="Back to dashboard"
-            className="flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
           >
-            <ArrowLeft className="size-4" />
+            <ArrowLeft className="h-4 w-4" />
+            Back
           </Link>
 
           <div className="flex-1" />
