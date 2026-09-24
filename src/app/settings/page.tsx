@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowLeft, Bell, Shield, Sun, User } from "lucide-react";
 import Link from "next/link";
+import { useTheme } from "@/components/ThemeProvider";
 
 type SettingsSection = "account" | "appearance" | "security" | "notifications";
 
@@ -31,6 +32,7 @@ const sections = [
 
 export default function SettingsPage() {
   const [section, setSection] = useState<SettingsSection>("account");
+  const { theme, setTheme } = useTheme();
 
   return (
     <div className="min-h-screen bg-background">
@@ -132,9 +134,17 @@ export default function SettingsPage() {
             >
               <div className="space-y-4">
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <ThemeCard label="Light" active={true} />
+                  <ThemeCard
+                    label="Light"
+                    active={theme === "light"}
+                    onClick={() => setTheme("light")}
+                  />
 
-                  <ThemeCard label="Dark" active={false} />
+                  <ThemeCard
+                    label="Dark"
+                    active={theme === "dark"}
+                    onClick={() => setTheme("dark")}
+                  />
                 </div>
 
                 <SettingRow
@@ -308,12 +318,14 @@ function SettingRow({
 type ThemeCardProps = {
   label: string;
   active: boolean;
+  onClick: () => void;
 };
 
-function ThemeCard({ label, active }: ThemeCardProps) {
+function ThemeCard({ label, active, onClick }: ThemeCardProps) {
   return (
     <button
       type="button"
+      onClick={onClick}
       className={`rounded-xl border p-4 text-left transition ${
         active
           ? "border-primary bg-primary/5 ring-2 ring-primary/20"
